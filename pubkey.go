@@ -49,6 +49,9 @@ func (pkv PublicKeyValidator) Validate(key string, value []byte) error {
 //
 // It always returns 0 as all public keys are equivalently valid.
 func (pkv PublicKeyValidator) Select(k string, vals [][]byte) (int, error) {
+	if len(vals) == 0 {
+		return 0, errors.New("can't select from no values")
+	}
 	return 0, nil
 }
 

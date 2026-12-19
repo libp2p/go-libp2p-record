@@ -195,3 +195,13 @@ func TestBestRecord(t *testing.T) {
 		t.Fatal("expected error for bad key")
 	}
 }
+
+func TestPublicKeyValidatorSelectEmpty(t *testing.T) {
+	var pkv PublicKeyValidator
+	if _, err := pkv.Select("/pk/thing", nil); err == nil {
+		t.Fatal("expected error for nil values")
+	}
+	if _, err := pkv.Select("/pk/thing", [][]byte{}); err == nil {
+		t.Fatal("expected error for empty values")
+	}
+}
